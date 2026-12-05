@@ -11,6 +11,7 @@ export type Project = {
   tech: string[];
   award?: string;
   href: string;
+  video?: string; // optional demo video, shown as a separate button
   image?: string;
   accent: string; // palette color for the placeholder / label
 };
@@ -27,6 +28,18 @@ export const PROJECTS: Project[] = [
     href: 'https://github.com/mugdha2626/cachedApp',
     image: '/tiles/cacheapp.png',
     accent: '#8f7189',
+  },
+  {
+    id: 'copayme',
+    title: 'coPAYMe',
+    year: '2026',
+    blurb:
+      'Copytrade opinions. A Chrome extension and site that scores X users on how well their posts predict the future, matches each pick to a live Gemini prediction market, and lets you paper-trade or auto-copy them. Creators earn a share of followers’ winnings, paid out in USDC on Circle’s Arc.',
+    tech: ['TypeScript', 'Next.js', 'React', 'Supabase', 'Grok', 'Circle Arc'],
+    award: '🏆 Winner · Gemini Track · University Blockchain Conf 2026',
+    href: 'https://github.com/0xPranavDoshi/PAYMent',
+    video: 'https://youtu.be/bTO2SacLJuo',
+    accent: 'var(--rose)',
   },
   {
     id: 'kalshi',

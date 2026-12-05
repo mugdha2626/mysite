@@ -51,6 +51,26 @@ export default function ProjectList() {
             <span className={styles.desc}>
               <span className={styles.blurb}>{p.blurb}</span>
               {p.award && <span className={styles.award}>{p.award}</span>}
+              {p.video && (
+                <span
+                  role="link"
+                  tabIndex={0}
+                  className={styles.video}
+                  onClick={e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.open(p.video, '_blank', 'noreferrer');
+                  }}
+                  onKeyDown={e => {
+                    if (e.key !== 'Enter') return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.open(p.video, '_blank', 'noreferrer');
+                  }}
+                >
+                  ▶ watch demo
+                </span>
+              )}
             </span>
           </a>
         ))}

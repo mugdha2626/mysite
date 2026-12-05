@@ -115,6 +115,21 @@
   margin-top: 6px;
 }
 
+.video {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rose);
+  margin-top: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.video:hover {
+  opacity: 0.75;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .row {
     transition: none;
