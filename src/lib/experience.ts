@@ -22,7 +22,12 @@ export const ROLES: Role[] = [
     year: '2026',
     location: 'New York, NY',
     url: 'https://www.ellipsislabs.xyz/',
-    bullets: [],
+    bullets: [
+      'Owned the TypeScript / React client for a live prediction market, design to launch, streaming over WebSockets.',
+      'Built optimistic state reconciliation against server-confirmed writes, keeping client state consistent when confirmations lag.',
+      'Built a Rust pricing service quoting two-sided across 8+ live markets, recomputing on every streaming tick.',
+      'Implemented dynamic spread adjustment driven by inventory and realized volatility to manage quoting risk.',
+    ],
     tech: ['Rust', 'Solana', 'WebSocket'],
   },
   {
