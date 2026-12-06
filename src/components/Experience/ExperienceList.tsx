@@ -16,7 +16,6 @@ function boldNums(text: string): ReactNode[] {
 export default function ExperienceList() {
   return (
     <div className={styles.wrap}>
-      <div className={styles.aura} aria-hidden />
       <header className={styles.header}>
         <p className={styles.kicker}>
           <b>//</b> EXPERIENCE

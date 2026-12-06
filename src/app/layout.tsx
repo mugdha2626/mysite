@@ -4,7 +4,7 @@ import Dock from '@/components/Dock/Dock';
 import './globals.css';
 
 // Runs before paint so there's no flash of the wrong theme.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mugdhapatil.com'),
@@ -29,6 +29,7 @@ export default function RootLayout({
     <html lang="en" className={sans.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <div className="aura" aria-hidden />
         {children}
         <Dock />
       </body>

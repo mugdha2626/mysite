@@ -41,17 +41,18 @@ export const PROJECTS: Project[] = [
     video: 'https://youtu.be/bTO2SacLJuo',
     accent: 'var(--rose)',
   },
-  {
-    id: 'kalshi',
-    title: 'Kalshi Market Maker',
-    year: '2026',
-    blurb:
-      'A Rust bot that quotes two-sided on Kalshi binary contracts: rebuilds book state from the WebSocket feed, requotes every update in ~8ms median, skews against inventory, and prices net of Kalshi’s parabolic fee curve. Recorded +50% on deployed capital over 7 weeks live across 9 markets.',
-    tech: ['Rust', 'WebSocket', 'Market Making'],
-    award: '◆ +50% on deployed capital over 7 weeks live',
-    href: 'https://github.com/mugdha2626',
-    accent: 'var(--green-light)',
-  },
+  // Hidden for now.
+  // {
+  //   id: 'kalshi',
+  //   title: 'Kalshi Market Maker',
+  //   year: '2026',
+  //   blurb:
+  //     'A Rust bot that quotes two-sided on Kalshi binary contracts: rebuilds book state from the WebSocket feed, requotes every update in ~8ms median, skews against inventory, and prices net of Kalshi’s parabolic fee curve. Recorded +50% on deployed capital over 7 weeks live across 9 markets.',
+  //   tech: ['Rust', 'WebSocket', 'Market Making'],
+  //   award: '◆ +50% on deployed capital over 7 weeks live',
+  //   href: 'https://github.com/mugdha2626',
+  //   accent: 'var(--green-light)',
+  // },
   {
     id: 'nyx',
     title: 'Nyx',
