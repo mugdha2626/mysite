@@ -18,9 +18,11 @@ function useTypewriter(words: string[], enabled: boolean) {
       return () => clearTimeout(h);
     }
     if (del && sub === 0) {
-      setDel(false);
-      setI(p => (p + 1) % words.length);
-      return;
+      const h = setTimeout(() => {
+        setDel(false);
+        setI(p => (p + 1) % words.length);
+      }, 0);
+      return () => clearTimeout(h);
     }
     const t = setTimeout(() => setSub(s => s + (del ? -1 : 1)), del ? 45 : 85);
     return () => clearTimeout(t);
