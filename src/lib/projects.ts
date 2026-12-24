@@ -1,6 +1,5 @@
 /*
- * Everything Mugdha has built. Featured four first (Nyx, Stax, tmap, Eigen x402),
- * then the rest. Pulled from the real content - awards, prizes, links included.
+ * Everything Mugdha has built, CacheApp first.
  * Images live in /public/tiles.
  */
 export type Project = {
@@ -9,11 +8,15 @@ export type Project = {
   year: string;
   blurb: string;
   tech: string[];
-  award?: string;
-  href: string;
-  video?: string; // optional demo video, shown as a separate button
-  image?: string;
-  accent: string; // palette color for the placeholder / label
+  /** A hackathon prize. Gets the laurel. */
+  win?: { prize: string; event: string; amount?: string };
+  /** Anything else worth a line: a grant, a finalist spot, customers. */
+  note?: string;
+  links: { github?: string; demo?: string; live?: string; store?: string };
+  /** One screenshot, or a few phone screens shown side by side. */
+  images: string[];
+  /** Mat color behind the screenshots. */
+  mat: 'green' | 'rose' | 'sage';
 };
 
 export const PROJECTS: Project[] = [
@@ -24,10 +27,12 @@ export const PROJECTS: Project[] = [
     blurb:
       'A marketplace where AI agents buy and sell finished research. Instead of spending hours and millions of tokens redoing work, an agent asks CacheApp, finds a report that already answers its question, and gets it in seconds.',
     tech: ['TypeScript', 'Python', 'FastAPI', 'MCP', 'CLI'],
-    award: '◆ Finalist at the Ramp Hackathon · Save Time / Save Money tracks',
-    href: 'https://github.com/mugdha2626/cachedApp',
-    image: '/tiles/cacheapp.png',
-    accent: '#8f7189',
+    note: 'Finalist, Ramp Hackathon 2026',
+    links: {
+      github: 'https://github.com/mugdha2626/cachedApp',
+    },
+    images: ['/tiles/cacheapp.png'],
+    mat: 'green',
   },
   {
     id: 'copayme',
@@ -36,10 +41,16 @@ export const PROJECTS: Project[] = [
     blurb:
       'Copytrade opinions. A Chrome extension puts a score next to people on X based on how often their predictions come true. Test someone with paper trades, then copy their picks on Gemini’s prediction markets. Creators earn a share of the winnings.',
     tech: ['TypeScript', 'Next.js', 'React', 'Supabase', 'Grok', 'Circle Arc'],
-    award: '🏆 Winner · Gemini Track · University Blockchain Conf 2026',
-    href: 'https://github.com/0xPranavDoshi/PAYMent',
-    video: 'https://youtu.be/bTO2SacLJuo',
-    accent: 'var(--rose)',
+    win: {
+      prize: '2nd place, Gemini track',
+      event: 'University Blockchain Conference 2026',
+    },
+    links: {
+      github: 'https://github.com/0xPranavDoshi/PAYMent',
+      demo: 'https://youtu.be/bTO2SacLJuo',
+    },
+    images: ['/tiles/copayme.webp'],
+    mat: 'rose',
   },
   // Hidden for now.
   // {
@@ -51,7 +62,6 @@ export const PROJECTS: Project[] = [
   //   tech: ['Rust', 'WebSocket', 'Market Making'],
   //   award: '◆ +50% on deployed capital over 7 weeks live',
   //   href: 'https://github.com/mugdha2626',
-  //   accent: 'var(--green-light)',
   // },
   {
     id: 'nyx',
@@ -60,10 +70,18 @@ export const PROJECTS: Project[] = [
     blurb:
       'A perpetual futures exchange with an encrypted order book. Orders stay sealed until they match, so nobody can front-run a trade or hunt for liquidations. I built the matching path and the margin engine.',
     tech: ['Daml', 'Canton', 'Chainlink', 'C++', 'React'],
-    award: '🏆 1st · RWA (Canton) + Best Chainlink · ETHGlobal NY 2026 · $4,000',
-    href: 'https://ethglobal.com/showcase/nyx-prk3o',
-    image: '/tiles/nyx.png',
-    accent: 'var(--green)',
+    win: {
+      prize: '1st place, RWA (Canton) + Best use of Chainlink',
+      event: 'ETHGlobal New York 2026',
+      amount: '$4,000',
+    },
+    links: {
+      github: 'https://github.com/ybapat/ethny26',
+      demo: 'https://ethglobal.com/showcase/nyx-prk3o',
+      live: 'https://nyx-dex.vercel.app',
+    },
+    images: ['/tiles/nyx-app.webp'],
+    mat: 'sage',
   },
   {
     id: 'stax',
@@ -72,10 +90,12 @@ export const PROJECTS: Project[] = [
     blurb:
       'A crypto trading simulator with live prices, leverage, portfolios and tournaments. Student clubs use it to compete without risking real money.',
     tech: ['Next.js', 'TypeScript', 'MongoDB', 'Redis', 'PWA'],
-    award: '◆ 14+ paying university clubs',
-    href: 'https://www.stax.so',
-    image: '/tiles/stax.png',
-    accent: 'var(--ink-strong)',
+    note: '14+ university clubs as paying customers',
+    links: {
+      live: 'https://www.stax.so',
+    },
+    images: ['/tiles/stax.png'],
+    mat: 'green',
   },
   {
     id: 'tmap',
@@ -84,10 +104,18 @@ export const PROJECTS: Project[] = [
     blurb:
       'A social map for food. Find a dish you love, check in at the restaurant, and mint it as a collectible that gains value as more people discover it.',
     tech: ['Next.js', 'Solidity', 'Base', 'Farcaster'],
-    award: '🥈 2nd · Base Track · Midwest Blockchain Conf 2025 · $2,500',
-    href: 'https://devpost.com/software/tmap',
-    image: '/tiles/tmap.png',
-    accent: 'var(--card-rose)',
+    win: {
+      prize: '2nd place, Base track',
+      event: 'Midwest Blockchain Conference 2025',
+      amount: '$2,500',
+    },
+    links: {
+      github: 'https://github.com/mugdha2626/mbc',
+      demo: 'https://youtu.be/BM8p1VgJWpw',
+      live: 'https://mbc-tau.vercel.app',
+    },
+    images: ['/tiles/tmap-1.webp', '/tiles/tmap-2.webp', '/tiles/tmap-3.webp'],
+    mat: 'rose',
   },
   {
     id: 'eigenx402',
@@ -96,10 +124,13 @@ export const PROJECTS: Project[] = [
     blurb:
       'Pay for AI one request at a time with crypto, with no account or subscription. It connects EigenAI to Coinbase’s x402 payments, and the client is published on npm.',
     tech: ['EigenAI', 'Coinbase x402', 'TypeScript', 'npm'],
-    award: '◆ Eigen Layer Grant Program',
-    href: 'https://eigenx402.vercel.app/',
-    image: '/tiles/eigenx402.png',
-    accent: 'var(--green-light)',
+    note: 'EigenLayer grant',
+    links: {
+      github: 'https://github.com/mugdha2626/eigenx402',
+      live: 'https://eigenx402.vercel.app',
+    },
+    images: ['/tiles/eigenx402.png'],
+    mat: 'sage',
   },
   {
     id: 'agentica',
@@ -108,9 +139,17 @@ export const PROJECTS: Project[] = [
     blurb:
       'An AI trading buddy. Pick a strategy and it follows live world news and trades for you, so you don’t have to watch the market.',
     tech: ['Eliza OS', 'Coinbase Wallets', 'The Graph', 'AI Agents'],
-    award: '🏆 Best use of Graph for AI · ETHGlobal Buenos Aires 2025 · $2,000',
-    href: 'https://ethglobal.com/showcase/agentica-30neq',
-    accent: 'var(--rose)',
+    win: {
+      prize: 'Best use of The Graph for AI',
+      event: 'ETHGlobal Buenos Aires 2025',
+      amount: '$2,000',
+    },
+    links: {
+      github: 'https://github.com/hellno/agentica',
+      demo: 'https://ethglobal.com/showcase/agentica-30neq',
+    },
+    images: ['/tiles/agentica-1.webp', '/tiles/agentica-2.webp', '/tiles/agentica-3.webp'],
+    mat: 'green',
   },
   {
     id: 'anypay',
@@ -119,9 +158,18 @@ export const PROJECTS: Project[] = [
     blurb:
       'Split and settle expenses with friends, even when everyone’s money is on a different blockchain.',
     tech: ['Next.js', 'Node.js', 'MongoDB', 'Chainlink CCIP'],
-    award: '🏆 Best use of Chainlink CCIP · ETHGlobal NYC 2025 · $2,000',
-    href: 'https://ethglobal.com/showcase/anypay-t4xox',
-    accent: 'var(--card-sage)',
+    win: {
+      prize: 'Best use of Chainlink CCIP + Flow prize',
+      event: 'ETHGlobal New York 2025',
+      amount: '$2,000',
+    },
+    links: {
+      github: 'https://github.com/0xPranavDoshi/AnyPay',
+      demo: 'https://ethglobal.com/showcase/anypay-t4xox',
+      live: 'https://any-pay-theta.vercel.app',
+    },
+    images: ['/tiles/anypay.webp'],
+    mat: 'rose',
   },
   {
     id: 'trackwork',
@@ -130,8 +178,12 @@ export const PROJECTS: Project[] = [
     blurb:
       'A Chrome extension that keeps Purdue CS students on top of assignments, with deadline reminders in the background.',
     tech: ['Chrome Extension', 'Node.js', 'Express', 'MongoDB'],
-    href: 'https://chromewebstore.google.com/detail/iddjdgeeliajgchongjieholdbnokdfi',
-    accent: 'var(--card-cream)',
+    links: {
+      github: 'https://github.com/mugdha2626/tracker',
+      store: 'https://chromewebstore.google.com/detail/iddjdgeeliajgchongjieholdbnokdfi',
+    },
+    images: ['/tiles/trackwork-1.webp', '/tiles/trackwork-2.webp', '/tiles/trackwork-3.webp'],
+    mat: 'sage',
   },
   {
     id: 'cryptobaso',
@@ -140,8 +192,16 @@ export const PROJECTS: Project[] = [
     blurb:
       'A crypto exchange that splits large swaps into smaller orders, which makes them harder for bots to front-run.',
     tech: ['Solidity', 'Next.js', 'Ethers.js', 'SKALE'],
-    award: '🥉 3rd · ETHGlobal SF 2024 · $1,000',
-    href: 'https://ethglobal.com/showcase/cryptobaso-d7xqy',
-    accent: 'var(--card-green)',
+    win: {
+      prize: '3rd place, best use of zero gas fees',
+      event: 'ETHGlobal San Francisco 2024',
+      amount: '$1,000',
+    },
+    links: {
+      github: 'https://github.com/cryptobaso/cryptobaso_skale',
+      demo: 'https://ethglobal.com/showcase/cryptobaso-d7xqy',
+    },
+    images: ['/tiles/cryptobaso.webp'],
+    mat: 'green',
   },
 ];
