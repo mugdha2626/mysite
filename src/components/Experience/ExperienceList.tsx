@@ -39,12 +39,20 @@ export default function ExperienceList() {
                   )}
                 </header>
                 <p className={styles.summary}>{r.summary}</p>
-                <ul className={styles.bullets}>
-                  {r.bullets.map(b => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                {r.tech && <p className={styles.tech}>{r.tech.join(', ')}</p>}
+                {r.bullets && (
+                  <ul className={styles.bullets}>
+                    {r.bullets.map(b => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {r.tech && (
+                  <ul className={styles.tech} aria-label="Technologies">
+                    {r.tech.map(t => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

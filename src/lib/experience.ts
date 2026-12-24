@@ -13,7 +13,7 @@ export type Role = {
   /** The one number to remember. */
   highlight?: [value: string, label: string];
   summary: string;
-  bullets: string[];
+  bullets?: string[];
   tech?: string[];
 };
 
@@ -27,10 +27,7 @@ export const ROLES: Role[] = [
     location: 'New York, NY',
     url: 'https://www.ellipsislabs.xyz/',
     summary: 'Built the app people use to trade on a live prediction market.',
-    bullets: [
-      'Owned the TypeScript and React client from design to launch.',
-    ],
-    tech: ['TypeScript', 'React'],
+    tech: ['TypeScript', 'React', 'Rust', 'Solana', 'WebSockets'],
   },
   {
     id: 'aptos',
