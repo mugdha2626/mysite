@@ -4,17 +4,16 @@ import Dock from '@/components/Dock/Dock';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mugdhapatil.com'),
+  metadataBase: new URL('https://www.mugdha.site'),
   title: {
-    default: 'Mugdha Patil - building fintech, DeFi rails & trading systems',
+    default: 'Mugdha Patil',
     template: '%s · Mugdha Patil',
   },
   description:
-    'CS student at Purdue building at the intersection of fintech, blockchain, and AI/ML - from on-chain trading systems to full-stack products.',
+    'Computer Science at Purdue, deeply interested in fintech and AI agents. 9x hackathon winner.',
   openGraph: {
     title: 'Mugdha Patil',
-    description:
-      'Building at the intersection of fintech, blockchain, and AI/ML.',
+    description: 'Computer Science at Purdue, deeply interested in fintech and AI agents.',
     type: 'website',
   },
 };
