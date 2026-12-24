@@ -31,6 +31,14 @@ function useTypewriter(words: string[], enabled: boolean) {
   return words[i].substring(0, sub);
 }
 
+function Out({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
+
 export default function Home() {
   const reduce = useReducedMotion();
   const typed = useTypewriter(WORDS, !reduce);
@@ -67,33 +75,26 @@ export default function Home() {
           <Image src="/me.jpg" alt="Mugdha Patil" width={634} height={626} preload />
         </div>
 
-        <div className={styles.about} style={{ marginTop: 34 }}>
-          <p className={styles.lead}>
-            Currently interning at{' '}
-            <a href="https://ellipsislabs.xyz" target="_blank" rel="noreferrer">
-              Ellipsis Labs
-            </a>
-            .
-          </p>
-
+        <div className={styles.about} style={{ marginTop: 28 }}>
           <p>
-            I study Computer Science at{' '}
-            <a href="https://www.purdue.edu" target="_blank" rel="noreferrer">
-              Purdue
-            </a>
-            , where I co-founded{' '}
-            <a href="https://www.stax.so" target="_blank" rel="noreferrer">
-              Stax
-            </a>{' '}
-            and lead the dev team at{' '}
-            <a href="https://boilerblockchain.org" target="_blank" rel="noreferrer">
-              Boiler Blockchain
-            </a>
-            . Before that I was at{' '}
-            <a href="https://aptoslabs.com" target="_blank" rel="noreferrer">
-              Aptos Labs
-            </a>
-            . I&apos;m drawn to fintech, to building the rails that move money.
+            I study Computer Science at <Out href="https://www.purdue.edu">Purdue</Out>, where I
+            co-founded <Out href="https://www.stax.so">Stax</Out>, a trading simulator for student
+            clubs, and lead the dev team at{' '}
+            <Out href="https://boilerblockchain.org">Boiler Blockchain</Out>.
+          </p>
+          <p>
+            I&apos;m deeply interested in fintech and AI agents, especially where they meet: agents
+            that can research, trade and pay for things on their own. I&apos;ve built{' '}
+            <Out href="https://github.com/mugdha2626/cachedApp">CacheApp</Out>, where agents buy
+            finished research instead of redoing it, and{' '}
+            <Out href="https://ethglobal.com/showcase/agentica-30neq">Agentica</Out>, an agent that
+            follows the news and trades for you.
+          </p>
+          <p>
+            Previously, I interned at <Out href="https://www.ellipsislabs.xyz">Ellipsis Labs</Out>,
+            working on a live prediction market, and at{' '}
+            <Out href="https://aptoslabs.com">Aptos Labs</Out>, where I built the rewards system for
+            a trading exchange.
           </p>
 
           <ul className={styles.stats}>
@@ -132,7 +133,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className={styles.touch} style={{ marginTop: 34 }}>
+        <div className={styles.touch} style={{ marginTop: 28 }}>
           <p className={styles.touchText}>say hi :)</p>
         </div>
       </motion.div>
