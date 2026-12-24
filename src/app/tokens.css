@@ -32,6 +32,10 @@
   --rose-icon: #b0838a; /* deeper dusty rose - enough contrast for small icons */
   --rose-tint: rgba(196, 163, 163, 0.2);
 
+  /* Laurel branches on hackathon wins */
+  --leaf-stem: #8fae9f;
+  --leaf-vein: rgba(253, 252, 251, 0.75);
+
   /* Soft card washes */
   --card-green: #d4e4db;
   --card-rose: #e8dede;
