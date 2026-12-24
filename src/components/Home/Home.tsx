@@ -91,8 +91,8 @@ export default function Home() {
             <Out href="https://boilerblockchain.org">Boiler Blockchain</Out>.
           </p>
           <p>
-            I&apos;m deeply interested in fintech and AI agents, especially where they meet: agents
-            that can research, trade and pay for things on their own. I&apos;ve built{' '}
+            I&apos;m deeply interested in fintech and AI agents, especially where they meet.
+            I&apos;ve built{' '}
             <Out href="https://github.com/mugdha2626/cachedApp">CacheApp</Out>, where agents buy
             finished research instead of redoing it, and{' '}
             <Out href="https://ethglobal.com/showcase/agentica-30neq">Agentica</Out>, an agent that
