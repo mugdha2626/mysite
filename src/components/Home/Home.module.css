@@ -1,12 +1,12 @@
 .page {
-  max-width: 660px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 56px 24px 132px;
 }
 
 .greeting {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-size: clamp(2rem, 5vw, 2.6rem);
   font-weight: 500;
   color: var(--ink-strong);
   letter-spacing: -0.01em;
@@ -19,7 +19,7 @@
 
 .tagline {
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
   font-weight: 400;
   color: var(--ink-soft);
   margin-bottom: 4px;
@@ -76,7 +76,7 @@
 }
 
 .about p {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--ink);
   margin-bottom: 18px;
@@ -98,7 +98,7 @@
 
 /* Opening statement - slightly larger, but not bold */
 .lead {
-  font-size: 1.15rem !important;
+  font-size: 1.0625rem !important;
   font-weight: 400;
   color: var(--ink-strong) !important;
   margin-bottom: 20px !important;
@@ -116,13 +116,13 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 6px;
 }
 .list li {
   position: relative;
   padding-left: 18px;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -179,7 +179,7 @@
   clear: both;
 }
 .touchText {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--ink);
   margin-bottom: 18px;
