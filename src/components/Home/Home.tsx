@@ -3,7 +3,15 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
+import Laurel from '@/components/Botanical/Laurel';
 import styles from './Home.module.css';
+
+const STATS = [
+  ['9x', 'hackathon winner'],
+  ['$15k+', 'grants & bounties'],
+  ['120+', 'developers led'],
+  ['14+', 'paying customers'],
+];
 
 const WORDS = ['building', 'creating', 'travelling', 'learning'];
 
@@ -98,30 +106,12 @@ export default function Home() {
           </p>
 
           <ul className={styles.stats}>
-            <li>
-              <span className={styles.statNum} data-numeric>
-                9+
-              </span>
-              <span className={styles.statLabel}>hackathon wins</span>
-            </li>
-            <li>
-              <span className={styles.statNum} data-numeric>
-                $15k+
-              </span>
-              <span className={styles.statLabel}>grants &amp; bounties</span>
-            </li>
-            <li>
-              <span className={styles.statNum} data-numeric>
-                60+
-              </span>
-              <span className={styles.statLabel}>developers led</span>
-            </li>
-            <li>
-              <span className={styles.statNum} data-numeric>
-                14+
-              </span>
-              <span className={styles.statLabel}>paying customers</span>
-            </li>
+            {STATS.map(([num, label], i) => (
+              <li key={label}>
+                <span className={styles.statNum}>{i === 0 ? <Laurel>{num}</Laurel> : num}</span>
+                <span className={styles.statLabel}>{label}</span>
+              </li>
+            ))}
           </ul>
 
           <p className={styles.listHead}>Some things I&apos;m interested in:</p>
