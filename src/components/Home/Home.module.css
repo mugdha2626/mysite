@@ -41,15 +41,6 @@
   50% { opacity: 0; }
 }
 
-.sectionLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 40px 0 18px;
-}
-
 /* Photo floats right; text wraps like an editorial column. */
 .portrait {
   float: right;
@@ -142,11 +133,6 @@
   top: 0;
   color: var(--green);
 }
-.sub {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
 /* Stats row, carried over from the previous site */
 .stats {
   list-style: none;
@@ -198,44 +184,6 @@
   color: var(--ink);
   margin-bottom: 18px;
 }
-.contact {
-  display: flex;
-  gap: 26px;
-  flex-wrap: wrap;
-}
-.contactLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--ink);
-  font-size: var(--fz-base);
-  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-}
-.contactLink svg {
-  width: 20px;
-  height: 20px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .contactLink:hover {
-    color: var(--green);
-    transform: translateY(-2px);
-  }
-}
-
-.footer {
-  margin-top: 64px;
-  padding-top: 26px;
-  border-top: 1px solid var(--surface);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Mobile: photo leads the page; type stays exactly as it is on desktop. */
 @media (max-width: 560px) {
   .page {
