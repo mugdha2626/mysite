@@ -9,16 +9,17 @@ export const metadata: Metadata = {
 
 export default function WritingPage() {
   return (
-    <main style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 22vh' }}>
-      <p
+    <main style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 150px' }}>
+      <h1
         style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 'var(--fz-sm)',
-          letterSpacing: '0.08em',
-          color: 'var(--ink-faint)',
+          fontSize: 'clamp(1.75rem, 4vw, 2.1rem)',
+          fontWeight: 500,
+          letterSpacing: '-0.01em',
+          lineHeight: 1.15,
+          color: 'var(--ink-strong)',
         }}>
-        <b style={{ color: 'var(--green)', fontWeight: 400 }}>//</b> WRITING
-      </p>
+        Writing
+      </h1>
       <ul style={{ listStyle: 'none', marginTop: 32 }}>
         {POSTS.map((p) => (
           <li key={p.slug} style={{ borderTop: '1px solid var(--surface-raised)' }}>
@@ -32,7 +33,7 @@ export default function WritingPage() {
                   gap: 16,
                   alignItems: 'baseline',
                 }}>
-                <span style={{ fontSize: 'var(--fz-xl)', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                <span style={{ fontSize: 'var(--fz-lg)', fontWeight: 600, color: 'var(--ink-strong)' }}>
                   {p.title}
                 </span>
                 <time style={{ fontSize: 'var(--fz-sm)', color: 'var(--ink-faint)', whiteSpace: 'nowrap' }}>
