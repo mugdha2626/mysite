@@ -1,60 +1,55 @@
-'use client';
-
-import type { ReactNode } from 'react';
-import { ROLES } from '@/lib/experience';
+import { ROLES, type Role } from '@/lib/experience';
 import styles from './ExperienceList.module.css';
 
-/** Bold standalone numbers / metrics (e.g. 10,000+, $40,000, 14+) - skips things
- *  like "L3Harris" via the letter boundaries. */
-function boldNums(text: string): ReactNode[] {
-  const parts = text.split(/((?<![A-Za-z])\$?\d[\d,]*\+?k?(?![A-Za-z]))/g);
-  return parts.map((p, i) =>
-    /^\$?\d/.test(p) ? <strong key={i}>{p}</strong> : <span key={i}>{p}</span>,
-  );
-}
+const GROUPS: { id: Role['group']; title: string }[] = [
+  { id: 'work', title: 'Work' },
+  { id: 'community', title: 'Leadership and teaching' },
+];
 
 export default function ExperienceList() {
   return (
-    <div className={styles.wrap}>
-      <header className={styles.header}>
-        <p className={styles.kicker}>
-          <b>//</b> EXPERIENCE
-        </p>
-      </header>
+    <main className={styles.wrap}>
+      <h1 className={styles.title}>Experience</h1>
 
-      <div className={styles.list}>
-        {ROLES.map(r => (
-          <a key={r.id} className={styles.row} href={r.url} target="_blank" rel="noreferrer">
-            <span className={styles.mid}>
-              <span className={styles.company}>{r.company}</span>
-              <span className={styles.role}>
-                {r.role}
-                <br />
-                <span className={styles.range}>{r.range}</span> · {r.location}
-              </span>
-            </span>
-
-            <span className={styles.desc}>
-              {r.bullets.length > 0 && (
+      {GROUPS.map(g => (
+        <section key={g.id} className={styles.group} aria-labelledby={g.id}>
+          <h2 id={g.id} className={styles.groupTitle}>
+            {g.title}
+          </h2>
+          <div>
+            {ROLES.filter(r => r.group === g.id).map(r => (
+              <article key={r.id} className={styles.item}>
+                <header className={styles.head}>
+                  <div>
+                    <h3 className={styles.company}>
+                      <a href={r.url} target="_blank" rel="noreferrer">
+                        {r.company}
+                      </a>
+                    </h3>
+                    <p className={styles.role}>{r.role}</p>
+                    <p className={styles.when}>
+                      {r.range}, {r.location}
+                    </p>
+                  </div>
+                  {r.highlight && (
+                    <p className={styles.highlight}>
+                      <span className={styles.value}>{r.highlight[0]}</span>
+                      <span className={styles.label}>{r.highlight[1]}</span>
+                    </p>
+                  )}
+                </header>
+                <p className={styles.summary}>{r.summary}</p>
                 <ul className={styles.bullets}>
-                  {r.bullets.map((b, j) => (
-                    <li key={j}>{boldNums(b)}</li>
+                  {r.bullets.map(b => (
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
-              )}
-              {r.tech && r.tech.length > 0 && (
-                <div className={styles.tech}>
-                  {r.tech.map(t => (
-                    <span key={t} className={styles.tag}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
+                {r.tech && <p className={styles.tech}>{r.tech.join(', ')}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
   );
 }
