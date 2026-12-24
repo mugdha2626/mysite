@@ -1,0 +1,18 @@
+.laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.laurel svg {
+  width: 18px;
+  height: 30px;
+  overflow: visible;
+}
+.laurelText {
+  padding: 0 3px;
+  text-align: center;
+}
+.flip {
+  transform: scaleX(-1);
+}
