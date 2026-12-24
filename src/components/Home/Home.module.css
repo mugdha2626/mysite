@@ -53,14 +53,15 @@
 /* Photo floats right; text wraps like an editorial column. */
 .portrait {
   float: right;
-  width: 255px;
-  margin: 4px 0 18px 32px;
+  width: 290px;
+  margin: 4px 0 18px 36px;
   shape-outside: inset(0 round var(--radius-lg));
 }
 .portrait img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 15% 50%;
   display: block;
   border-radius: var(--radius-lg);
   border: 1px solid var(--surface-raised);

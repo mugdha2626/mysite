@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import styles from './Home.module.css';
 
@@ -63,8 +64,7 @@ export default function Home() {
         </p>
 
         <div className={styles.portrait}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/me.jpg" alt="Mugdha Patil" />
+          <Image src="/me.jpg" alt="Mugdha Patil" width={634} height={626} preload />
         </div>
 
         <div className={styles.about} style={{ marginTop: 34 }}>
