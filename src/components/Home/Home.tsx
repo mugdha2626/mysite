@@ -126,9 +126,10 @@ export default function Home() {
 
           <p className={styles.listHead}>Some things I&apos;m interested in:</p>
           <ul className={styles.list}>
+            <li>AI agents and the tools they rely on</li>
+            <li>building with LLMs, from research tools to trading assistants</li>
             <li>market microstructure and trading infrastructure</li>
             <li>on-chain settlement and DeFi rails</li>
-            <li>AI agents</li>
             <li>hiking and backpacking</li>
           </ul>
         </div>
