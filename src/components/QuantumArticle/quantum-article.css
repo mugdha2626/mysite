@@ -2,7 +2,7 @@
  * "Your address is your key" article.
  * Every rule is nested under .qa so nothing leaks into the rest of the site
  * (Next keeps global stylesheets loaded across navigations).
- * Colours lean on the site tokens; light-dark() follows the site theme.
+ * Colours lean on the site tokens.
  */
 @keyframes qa-fu {
   from { opacity: 0; transform: translateY(8px); }
@@ -13,26 +13,26 @@
 
 .qa {
   /* Palette taken from the original preview so the figures look the same. */
-  --qa-card: light-dark(#fbf6ef, #201c17);
+  --qa-card: #fbf6ef;
   --qa-mut: var(--ink-soft);
-  --qa-line: light-dark(#e2d5c3, #352d25);
-  --qa-teal: light-dark(#23866a, #6fd0ae);
-  --qa-tealbg: light-dark(#dcf1e6, #14352a);
-  --qa-red: light-dark(#c4472b, #ff8f70);
-  --qa-redbg: light-dark(#fbe3db, #3a1d15);
-  --qa-vio: light-dark(#4b3d99, #c9bdf7);
-  --qa-viobg: light-dark(#ece6fb, #2a2440);
-  --qa-amb: light-dark(#9a6a00, #f2c662);
+  --qa-line: #e2d5c3;
+  --qa-teal: #23866a;
+  --qa-tealbg: #dcf1e6;
+  --qa-red: #c4472b;
+  --qa-redbg: #fbe3db;
+  --qa-vio: #4b3d99;
+  --qa-viobg: #ece6fb;
+  --qa-amb: #9a6a00;
   --qa-code: color-mix(in srgb, var(--ink) 9%, transparent);
 
   /* block faces: 1 = top, 2 = left, 3 = right */
-  --n1: light-dark(#fbf7f1, #8c8174); --n2: light-dark(#e6dbcb, #62584d); --n3: light-dark(#d6c8b4, #4d453c);
-  --k1: light-dark(#f7d683, #e5b654); --k2: light-dark(#e8bd55, #b58b33); --k3: light-dark(#d8a93f, #8f6e27);
-  --p1: light-dark(#bdd6f3, #82abdf); --p2: light-dark(#97badf, #5b84b7); --p3: light-dark(#82a9d6, #476993);
-  --h1: light-dark(#ade0c4, #5cc79e); --h2: light-dark(#88caa7, #37977b); --h3: light-dark(#72ba95, #2b7862);
-  --c1: light-dark(#f6b39d, #f08868); --c2: light-dark(#ea9378, #c35f45); --c3: light-dark(#dc7e62, #9b4a36);
-  --v1: light-dark(#d9d0f6, #a99bee); --v2: light-dark(#bcafec, #7b6cc6); --v3: light-dark(#a99be2, #62559f);
-  --cubeT: light-dark(#2b2520, #17130f);
+  --n1: #fbf7f1; --n2: #e6dbcb; --n3: #d6c8b4;
+  --k1: #f7d683; --k2: #e8bd55; --k3: #d8a93f;
+  --p1: #bdd6f3; --p2: #97badf; --p3: #82a9d6;
+  --h1: #ade0c4; --h2: #88caa7; --h3: #72ba95;
+  --c1: #f6b39d; --c2: #ea9378; --c3: #dc7e62;
+  --v1: #d9d0f6; --v2: #bcafec; --v3: #a99be2;
+  --cubeT: #2b2520;
 
   color: var(--ink);
   padding-bottom: 22vh;
