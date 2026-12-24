@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     title: 'CacheApp',
     year: '2026',
     blurb:
-      'A marketplace and CLI that lets AI agents buy and sell pre-computed deep research. Instead of re-running multi-million-token research loops, an agent queries CacheApp over MCP, semantically matches its question against completed research, and retrieves the report in seconds.',
+      'A marketplace where AI agents buy and sell finished research. Instead of spending hours and millions of tokens redoing work, an agent asks CacheApp, finds a report that already answers its question, and gets it in seconds.',
     tech: ['TypeScript', 'Python', 'FastAPI', 'MCP', 'CLI'],
     award: '◆ Finalist at the Ramp Hackathon · Save Time / Save Money tracks',
     href: 'https://github.com/mugdha2626/cachedApp',
@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     title: 'coPAYMe',
     year: '2026',
     blurb:
-      'Copytrade opinions. A Chrome extension and site that scores X users on how well their posts predict the future, matches each pick to a live Gemini prediction market, and lets you paper-trade or auto-copy them. Creators earn a share of followers’ winnings, paid out in USDC on Circle’s Arc.',
+      'Copytrade opinions. A Chrome extension puts a score next to people on X based on how often their predictions come true. Test someone with paper trades, then copy their picks on Gemini’s prediction markets. Creators earn a share of the winnings.',
     tech: ['TypeScript', 'Next.js', 'React', 'Supabase', 'Grok', 'Circle Arc'],
     award: '🏆 Winner · Gemini Track · University Blockchain Conf 2026',
     href: 'https://github.com/0xPranavDoshi/PAYMent',
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     title: 'Nyx',
     year: '2026',
     blurb:
-      'A perpetuals DEX with an encrypted order book: resting orders stay sealed until match time, so neither the sequencer nor other traders can front-run flow or hunt liquidations off visible stops. Built the matching path and margin engine against yield-bearing RWA collateral.',
+      'A perpetual futures exchange with an encrypted order book. Orders stay sealed until they match, so nobody can front-run a trade or hunt for liquidations. I built the matching path and the margin engine.',
     tech: ['Daml', 'Canton', 'Chainlink', 'C++', 'React'],
     award: '🏆 1st · RWA (Canton) + Best Chainlink · ETHGlobal NY 2026 · $4,000',
     href: 'https://ethglobal.com/showcase/nyx-prk3o',
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     title: 'Stax Trading',
     year: '2025',
     blurb:
-      'Real-time crypto trading simulator with leverage, portfolios, and tournaments. Onboarded 14+ university blockchain clubs as paying customers.',
+      'A crypto trading simulator with live prices, leverage, portfolios and tournaments. Student clubs use it to compete without risking real money.',
     tech: ['Next.js', 'TypeScript', 'MongoDB', 'Redis', 'PWA'],
     award: '◆ 14+ paying university clubs',
     href: 'https://www.stax.so',
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     title: 'tmap',
     year: '2025',
     blurb:
-      'Turns food discoveries into tradeable on-chain ERC-1155 tokens - GPS-verified, bonding-curve priced, gasless via Coinbase Paymaster.',
+      'A social map for food. Find a dish you love, check in at the restaurant, and mint it as a collectible that gains value as more people discover it.',
     tech: ['Next.js', 'Solidity', 'Base', 'Farcaster'],
     award: '🥈 2nd · Base Track · Midwest Blockchain Conf 2025 · $2,500',
     href: 'https://devpost.com/software/tmap',
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     title: 'Eigen x402',
     year: '2025',
     blurb:
-      'Production-ready payment gateway integrating EigenAI with Coinbase’s x402 protocol for crypto pay-per-use AI inference. Published npm package.',
+      'Pay for AI one request at a time with crypto, with no account or subscription. It connects EigenAI to Coinbase’s x402 payments, and the client is published on npm.',
     tech: ['EigenAI', 'Coinbase x402', 'TypeScript', 'npm'],
     award: '◆ Eigen Layer Grant Program',
     href: 'https://eigenx402.vercel.app/',
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     title: 'Agentica',
     year: '2025',
     blurb:
-      'An AI buddy that trades for you based on the strategy you pick and live world news, so you never miss a move.',
+      'An AI trading buddy. Pick a strategy and it follows live world news and trades for you, so you don’t have to watch the market.',
     tech: ['Eliza OS', 'Coinbase Wallets', 'The Graph', 'AI Agents'],
     award: '🏆 Best use of Graph for AI · ETHGlobal Buenos Aires 2025 · $2,000',
     href: 'https://ethglobal.com/showcase/agentica-30neq',
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     title: 'AnyPay',
     year: '2025',
     blurb:
-      'Expense settlement platform enabling seamless cross-chain payments via Coinbase Embedded Wallets.',
+      'Split and settle expenses with friends, even when everyone’s money is on a different blockchain.',
     tech: ['Next.js', 'Node.js', 'MongoDB', 'Chainlink CCIP'],
     award: '🏆 Best use of Chainlink CCIP · ETHGlobal NYC 2025 · $2,000',
     href: 'https://ethglobal.com/showcase/anypay-t4xox',
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     title: 'TrackWork',
     year: '2025',
     blurb:
-      'Full-stack academic productivity tool (Chrome Extension MV3) helping Purdue CS students track assignments and deadlines with background notifications.',
+      'A Chrome extension that keeps Purdue CS students on top of assignments, with deadline reminders in the background.',
     tech: ['Chrome Extension', 'Node.js', 'Express', 'MongoDB'],
     href: 'https://chromewebstore.google.com/detail/iddjdgeeliajgchongjieholdbnokdfi',
     accent: 'var(--card-cream)',
@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
     title: 'CryptoBASO',
     year: '2024',
     blurb:
-      'DEX that splits swap orders to reduce front-running MEV via SKALE’s zero-gas fees, with real-time price validation and automated execution.',
+      'A crypto exchange that splits large swaps into smaller orders, which makes them harder for bots to front-run.',
     tech: ['Solidity', 'Next.js', 'Ethers.js', 'SKALE'],
     award: '🥉 3rd · ETHGlobal SF 2024 · $1,000',
     href: 'https://ethglobal.com/showcase/cryptobaso-d7xqy',
