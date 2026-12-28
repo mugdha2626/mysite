@@ -6,10 +6,12 @@ export type Project = {
   id: string;
   title: string;
   year: string;
+  /** One line for the list. */
+  short: string;
   blurb: string;
   tech: string[];
-  /** A hackathon prize. Gets the laurel. */
-  win?: { prize: string; event: string; amount?: string };
+  /** A hackathon prize. Gets the laurel, and waves its flags on the ridge. */
+  win?: { prize: string; event: string; amount?: string; flags?: number };
   /** Anything else worth a line: a grant, a finalist spot, customers. */
   note?: string;
   links: { github?: string; demo?: string; live?: string; store?: string };
@@ -19,11 +21,15 @@ export type Project = {
   mat: 'green' | 'rose' | 'sage';
 };
 
+/** Shown in full, in this order. The rest go under Other projects. */
+export const MAIN = ['cacheapp', 'stax', 'copayme', 'tmap'];
+
 export const PROJECTS: Project[] = [
   {
     id: 'cacheapp',
     title: 'CacheApp',
     year: '2026',
+    short: 'Agents buy finished research instead of redoing it',
     blurb:
       'A marketplace where AI agents buy and sell finished research. Instead of spending hours and millions of tokens redoing work, an agent asks CacheApp, finds a report that already answers its question, and gets it in seconds.',
     tech: ['TypeScript', 'Python', 'FastAPI', 'MCP', 'CLI'],
@@ -38,6 +44,7 @@ export const PROJECTS: Project[] = [
     id: 'copayme',
     title: 'coPAYMe',
     year: '2026',
+    short: 'Copytrade opinions, from people who are often right',
     blurb:
       'Copytrade opinions. A Chrome extension puts a score next to people on X based on how often their predictions come true. Test someone with paper trades, then copy their picks on Gemini’s prediction markets. Creators earn a share of the winnings.',
     tech: ['TypeScript', 'Next.js', 'React', 'Supabase', 'Grok', 'Circle Arc'],
@@ -67,6 +74,7 @@ export const PROJECTS: Project[] = [
     id: 'nyx',
     title: 'Nyx',
     year: '2026',
+    short: 'A futures exchange where nobody can see your order',
     blurb:
       'A perpetual futures exchange with an encrypted order book. Orders stay sealed until they match, so nobody can front-run a trade or hunt for liquidations. I built the matching path and the margin engine.',
     tech: ['Daml', 'Canton', 'Chainlink', 'C++', 'React'],
@@ -74,6 +82,7 @@ export const PROJECTS: Project[] = [
       prize: '1st place, RWA (Canton) + Best use of Chainlink',
       event: 'ETHGlobal New York 2026',
       amount: '$4,000',
+      flags: 2,
     },
     links: {
       github: 'https://github.com/ybapat/ethny26',
@@ -87,6 +96,7 @@ export const PROJECTS: Project[] = [
     id: 'stax',
     title: 'Stax Trading',
     year: '2025',
+    short: 'A trading simulator for student clubs',
     blurb:
       'A crypto trading simulator with live prices, leverage, portfolios and tournaments. Student clubs use it to compete without risking real money.',
     tech: ['Next.js', 'TypeScript', 'MongoDB', 'Redis', 'PWA'],
@@ -101,6 +111,7 @@ export const PROJECTS: Project[] = [
     id: 'tmap',
     title: 'tmap',
     year: '2025',
+    short: 'A social map for food',
     blurb:
       'A social map for food. Find a dish you love, check in at the restaurant, and mint it as a collectible that gains value as more people discover it.',
     tech: ['Next.js', 'Solidity', 'Base', 'Farcaster'],
@@ -121,6 +132,7 @@ export const PROJECTS: Project[] = [
     id: 'eigenx402',
     title: 'Eigen x402',
     year: '2025',
+    short: 'Pay for AI one request at a time',
     blurb:
       'Pay for AI one request at a time with crypto, with no account or subscription. It connects EigenAI to Coinbase’s x402 payments, and the client is published on npm.',
     tech: ['EigenAI', 'Coinbase x402', 'TypeScript', 'npm'],
@@ -136,6 +148,7 @@ export const PROJECTS: Project[] = [
     id: 'agentica',
     title: 'Agentica',
     year: '2025',
+    short: 'An AI trading buddy that follows the news',
     blurb:
       'An AI trading buddy. Pick a strategy and it follows live world news and trades for you, so you don’t have to watch the market.',
     tech: ['Eliza OS', 'Coinbase Wallets', 'The Graph', 'AI Agents'],
@@ -155,6 +168,7 @@ export const PROJECTS: Project[] = [
     id: 'anypay',
     title: 'AnyPay',
     year: '2025',
+    short: 'Split expenses across different blockchains',
     blurb:
       'Split and settle expenses with friends, even when everyone’s money is on a different blockchain.',
     tech: ['Next.js', 'Node.js', 'MongoDB', 'Chainlink CCIP'],
@@ -162,6 +176,7 @@ export const PROJECTS: Project[] = [
       prize: 'Best use of Chainlink CCIP + Flow prize',
       event: 'ETHGlobal New York 2025',
       amount: '$2,000',
+      flags: 2,
     },
     links: {
       github: 'https://github.com/0xPranavDoshi/AnyPay',
@@ -175,6 +190,7 @@ export const PROJECTS: Project[] = [
     id: 'trackwork',
     title: 'TrackWork',
     year: '2025',
+    short: 'Assignment reminders for Purdue CS students',
     blurb:
       'A Chrome extension that keeps Purdue CS students on top of assignments, with deadline reminders in the background.',
     tech: ['Chrome Extension', 'Node.js', 'Express', 'MongoDB'],
@@ -189,6 +205,7 @@ export const PROJECTS: Project[] = [
     id: 'cryptobaso',
     title: 'CryptoBASO',
     year: '2024',
+    short: 'Splits big swaps so bots have a harder time',
     blurb:
       'A crypto exchange that splits large swaps into smaller orders, which makes them harder for bots to front-run.',
     tech: ['Solidity', 'Next.js', 'Ethers.js', 'SKALE'],
