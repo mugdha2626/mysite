@@ -10,10 +10,12 @@ import styles from './Peek.module.css';
 
 export type Postcard = { art?: Art; image?: string; title: string; line: string };
 
+/** The postcards are off for now. Set this to true to bring them back. */
+const POSTCARDS: boolean = false;
 const WIDTH = 224;
 const HEIGHT = 188;
 
-/** A link that shows a small postcard of where it goes, and calls Sheero over. */
+/** A link that calls Sheero over, and can show a small postcard of where it goes. */
 export default function Peek({
   href,
   card,
@@ -29,11 +31,12 @@ export default function Peek({
   const [at, setAt] = useState<{ left: number; top: number; tilt: number } | null>(null);
 
   const show = () => {
+    trail.call(ref.current);
+    if (!POSTCARDS) return;
     const r = ref.current!.getClientRects()[0];
     const left = Math.min(Math.max(10, r.left + r.width / 2 - WIDTH / 2), innerWidth - WIDTH - 10);
     const above = r.top - HEIGHT - 10;
     setAt({ left, top: above > 10 ? above : r.bottom + 12, tilt: r.left > innerWidth / 2 ? 1.5 : -1.5 });
-    trail.call(ref.current);
   };
   const hide = () => {
     setAt(null);
