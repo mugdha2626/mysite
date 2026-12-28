@@ -25,10 +25,10 @@ export default function Site() {
           <aside className={styles.side}>
             <Image
               className={styles.photo}
-              src="/me-face.jpg"
+              src="/me-close.jpg"
               alt="Mugdha Patil"
-              width={440}
-              height={440}
+              width={281}
+              height={281}
               sizes="200px"
               preload
             />
