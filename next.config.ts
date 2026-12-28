@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // These were separate pages before everything moved onto one.
+  async redirects() {
+    return [
+      { source: '/experience', destination: '/#work', permanent: false },
+      { source: '/projects', destination: '/#projects', permanent: false },
+      { source: '/writing', destination: '/#writing', permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

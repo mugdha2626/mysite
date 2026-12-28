@@ -1,18 +1,5 @@
 @import './tokens.css';
 
-/* One typeface everywhere: every font slot resolves to the single sans
-   injected by next/font (see fonts.ts). */
-:root {
-  --font-serif: var(--font-sans);
-  --font-mono: var(--font-sans);
-  --font-hand: var(--font-sans);
-}
-
-/*
- * Craft reset - the "invisible details" baked in globally.
- * Every rule here traces to interfaces.rauno.me. This is the nervous system.
- */
-
 *,
 *::before,
 *::after {
@@ -20,67 +7,32 @@
   margin: 0;
   padding: 0;
 }
-
 html {
-  /* Anchor nav lands below the fixed header, and glides there. */
+  background: var(--paper);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 24px);
-  -webkit-text-size-adjust: 100%; /* no iOS landscape text resizing */
+  -webkit-text-size-adjust: 100%;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
   min-height: 100dvh;
-  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--fz-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  /* Replace the ugly iOS tap flash with our own considered states. */
+  text-wrap: pretty;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
-
-/* Warm, brand-tinted text selection. No gradient bleed (interfaces rule). */
 ::selection {
-  background: var(--green-tint);
-  color: var(--ink-max);
+  background: #ecaeb0;
+  color: var(--ink-strong);
 }
-
-/* Numerals never jitter - tables, tickers, times, metrics. */
-.tabular,
-time,
-[data-numeric] {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
-}
-
-/* Focus rings via box-shadow so they follow border-radius. Keyboard-only. */
 :focus {
   outline: none;
 }
 :focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
-  border-radius: var(--radius-sm);
-}
-
-/* Interactive chrome shouldn't be text-selectable; decorations shouldn't
-   steal pointer events. */
-button,
-a,
-[role='button'],
-label {
-  -webkit-user-select: none;
-  user-select: none;
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 3px;
 }
 button {
   font: inherit;
@@ -89,25 +41,59 @@ button {
   border: none;
   cursor: pointer;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 svg {
   display: block;
 }
-
-img,
-picture,
-video {
+img {
   max-width: 100%;
   height: auto;
 }
 
-/* Global reduced-motion honor - kill non-essential animation. */
+/* Pixel canvases stay sharp at any size. */
+.px {
+  image-rendering: pixelated;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-out);
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.38s;
+}
+.fold[data-open] {
+  grid-template-rows: 1fr;
+}
+.fold[data-open] > div {
+  visibility: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
@@ -115,32 +101,4 @@ video {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Utility: the handwriting signature accent. */
-.hand {
-  font-family: var(--font-hand);
-  font-weight: 400;
-}
-
-/* Soft ambient hue behind every page - warm green + dusty rose, gently drifting.
-   Rendered once in the root layout so all pages share it. */
-.aura {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 15% 12%, var(--card-green) 0%, transparent 40%),
-    radial-gradient(circle at 82% 80%, var(--card-rose) 0%, transparent 56%),
-    radial-gradient(circle at 92% 40%, var(--rose-tint) 0%, transparent 40%);
-  opacity: 0.85;
-  animation: auraDrift 24s ease-in-out infinite;
-}
-@keyframes auraDrift {
-  0%, 100% { transform: scale(1) translate(0, 0); }
-  50% { transform: scale(1.1) translate(-1.5%, 1.5%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aura { animation: none; }
 }
