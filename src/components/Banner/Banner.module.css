@@ -1,0 +1,15 @@
+.banner {
+  position: relative;
+  height: var(--banner);
+  overflow: hidden;
+  /* Shows between the dots of the sky. */
+  background: #fdeee9;
+  clip-path: var(--notch);
+}
+.canvas {
+  display: block;
+  max-width: none;
+  height: calc(88 * var(--cell));
+  /* Trims a little sky, just above the tower. */
+  margin-top: calc(-3 * var(--cell));
+}
