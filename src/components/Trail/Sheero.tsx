@@ -9,14 +9,14 @@ import styles from './Trail.module.css';
 const HEADROOM = 9;
 const W = DOG_W;
 const H = DOG_H + HEADROOM;
-const SPEED = 110; // CSS pixels a second
+const SPEED = 90; // CSS pixels a second
 
 const HEART = ['.#.#.', '#####', '#####', '.###.', '..#..'];
 const ZED = ['###', '..#', '.#.', '#..', '###'];
 
 /**
  * Sheero. He sits on the name of the section you are reading, walks to the next
- * one when you do, and runs over to whatever you point at.
+ * one when you do, and comes over when you rest the mouse on something.
  */
 export default function Sheero() {
   const dog = useRef<HTMLButtonElement>(null);
@@ -87,7 +87,7 @@ export default function Sheero() {
       } else if (Math.abs(gap) > 1 && !reduce) {
         left = gap < 0;
         // Trots faster when it has further to go.
-        x += Math.sign(gap) * Math.min(Math.abs(gap), dt * (SPEED + Math.abs(gap) * 1.6));
+        x += Math.sign(gap) * Math.min(Math.abs(gap), dt * (SPEED + Math.abs(gap) * 0.7));
         pose = 'walk';
         f = Math.floor(t / 105);
         rest = t;
@@ -124,7 +124,11 @@ export default function Sheero() {
       }
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    const unwatch = trail.watch();
+    return () => {
+      cancelAnimationFrame(raf);
+      unwatch();
+    };
   }, []);
 
   return (
