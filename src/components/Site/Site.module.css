@@ -35,12 +35,16 @@
 .nine {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 5px;
+  gap: 10px;
+  margin: 10px 0 0 -4px;
   color: var(--green);
-  font-size: var(--fz-sm);
-  font-weight: 600;
-  white-space: nowrap;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.nine svg {
+  flex: none;
+  color: var(--ink-strong);
 }
 
 .section {
@@ -266,10 +270,29 @@
   font-size: 1.0625rem;
   font-weight: 600;
 }
-.prize {
-  color: var(--rose-deep);
+.what > .prize {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--ink-soft);
   font-size: var(--fz-sm);
-  font-weight: 500;
+  line-height: 1.35;
+}
+.prize svg {
+  flex: none;
+}
+.prize b {
+  display: block;
+  color: var(--rose-deep);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.track {
+  display: block;
+}
+.track::first-letter {
+  text-transform: uppercase;
 }
 .green {
   background: #d3e1d5;
@@ -328,22 +351,28 @@
   list-style: none;
 }
 .posts a {
-  display: block;
-  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px 0;
 }
-.posts time {
-  display: block;
-  margin-top: 2px;
+.posts svg {
+  flex: none;
 }
 .posts strong {
-  display: block;
   color: var(--ink-strong);
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline dotted var(--rose) 2px;
+  text-underline-offset: 6px;
 }
 .posts a:hover strong {
-  text-decoration: underline dotted var(--rose) 1.5px;
-  text-underline-offset: 4px;
+  background: var(--card-rose);
+  text-decoration-style: solid;
+}
+.go {
+  color: var(--rose-deep);
 }
 .last {
   padding-bottom: 56px;
@@ -364,9 +393,8 @@
     font-size: 1.3125rem;
   }
   .nine {
-    margin-left: -2px;
-    gap: 3px;
-    font-size: 0.75rem;
+    gap: 8px;
+    font-size: 0.875rem;
   }
   .project {
     grid-template-columns: 168px minmax(0, 1fr) 10px;
@@ -393,7 +421,8 @@
     grid-row: span 2;
   }
   .nine {
-    font-size: var(--fz-sm);
+    margin-top: 8px;
+    font-size: 1rem;
   }
   .trail > li {
     grid-template: auto auto auto / 28px minmax(0, 1fr);

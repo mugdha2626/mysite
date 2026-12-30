@@ -17,6 +17,34 @@ const LINKS: { key: keyof Project['links']; label: string; icon: 'github' | 'pla
 const main = MAIN.map(id => PROJECTS.find(p => p.id === id)!);
 const others = PROJECTS.filter(p => !MAIN.includes(p.id));
 
+/** The best thing a project earned, with a medal for it. */
+function Prize({ project: p }: { project: Project }) {
+  const text = p.win ? p.win.prize.split(' + ')[0] : p.note;
+  if (!text) return null;
+  const [title, where] = text.split(', ');
+  const medal = title.startsWith('1st')
+    ? 'first'
+    : title.startsWith('2nd')
+      ? 'second'
+      : title.startsWith('3rd')
+        ? 'third'
+        : title.includes('clubs')
+          ? 'pennant'
+          : title.includes('grant')
+            ? 'coin'
+            : 'star';
+  return (
+    <span className={styles.prize}>
+      <Mark name={medal} />
+      <span>
+        <b>{title}</b>
+        {where && <span className="sr">, </span>}
+        {where && <span className={styles.track}>{where}</span>}
+      </span>
+    </span>
+  );
+}
+
 /** One project to a line. Click it for the story, the prize and the links. */
 function Entry({ project: p }: { project: Project }) {
   const [open, setOpen] = useState(false);
@@ -36,7 +64,7 @@ function Entry({ project: p }: { project: Project }) {
         <span className={styles.what}>
           <strong className={styles.name}>{p.title}</strong>
           <span>{p.short}</span>
-          {(p.win || p.note) && <span className={styles.prize}>{p.win ? p.win.prize.split(' + ')[0] : p.note}</span>}
+          <Prize project={p} />
         </span>
         <Mark name={open ? 'minus' : 'plus'} className={styles.sign} />
       </button>

@@ -35,9 +35,11 @@ export default function Site() {
             <div>
               <h1>Mugdha Patil</h1>
               <p className={styles.nine}>
-                <Mark name="sprig" scale={1} />
-                9x hackathon winner
-                <Mark name="sprig" scale={1} flip />
+                <Mark name="wreath" />
+                <span>
+                  <span className="sr">9x </span>hackathon <br />
+                  winner
+                </span>
               </p>
             </div>
             <Contacts />

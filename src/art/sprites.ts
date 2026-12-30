@@ -39,6 +39,15 @@ export const MARKS = {
   plus: ['..#..', '..#..', '#####', '..#..', '..#..'],
   minus: ['.....', '.....', '#####', '.....', '.....'],
   back: ['...#...', '..#....', '.######', '..#....', '...#...'],
+  /* The nine wins: one blossom each. Then a medal for each kind of prize. */
+  wreath: ['.......g..r.............r..g.......', '.......l.ppp...........ppp.l.......', '.....g.lrpbpr.........rpbprl.g.....', '.....l..gppp...........pppg..l.....', '......lgglr.............rlggl......', '......gg...g...........g...gg......', '.....rgllg...............gllgr.....', '....ppp.....................ppp....', '...rpbpr...#####...........rpbpr...', '..g.ppp...##...##...........ppp.g..', '...lgrlg..##...##..........glrgl...', '....gl....##...##............lg....', '.gl.g.lg...######..##.##...gl.g.lg.', '...lgl.........##..##.##.....lgl...', '....g..........##...###.......g....', '....r.....##..##...##.##......r....', '...ppp.....####....##.##.....ppp...', '..rpbprg...................grpbpr..', '...pppl.g.................g.lppp...', '..glrgg.l.................l.ggrlg..', '......gl...................lg......', '...g..gg...................gg..g...', '....ll.ggr..g.........g..rgg.ll....', '........ppp.lg.......gl.ppp........', '.......rpbprll...r...llrpbpr.......', '........pppgggl.ppp.lgggppp........', '.........rll.ggrpbprgg.llr.........', '.........g..ll..ppp..ll..g.........', '...........g.....r.....g...........'],
+  first: ['....aaaaa....', '...aabbbaa...', '..abbbbbbba..', '.aabbbkbbbaa.', '.abbbkkbbbba.', '.abbbbkbbbba.', '.abbbbkbbbba.', '.aabbkkkbbaa.', '..abbbbbbba..', '..raabbbaar..', '..rraaaaarr..', '..rrpr.rprr..', '..rrpr.rprr..', '.rrpr...rprr.', '.rrpr...rprr.', '.r..r...r..r.'],
+  second: ['....sssss....', '...ssmmmss...', '..smmmmmmms..', '.ssmmkkmmmss.', '.smmmmmkmmms.', '.smmmmkmmmms.', '.smmmkmmmmms.', '.ssmmkkkmmss.', '..smmmmmmms..', '..rssmmmssr..', '..rrsssssrr..', '..rrpr.rprr..', '..rrpr.rprr..', '.rrpr...rprr.', '.rrpr...rprr.', '.r..r...r..r.'],
+  third: ['....nnnnn....', '...nnaaann...', '..naaaaaaan..', '.nnaakkaaann.', '.naaaaakaaan.', '.naaaakaaaan.', '.naaaaakaaan.', '.nnaakkaaann.', '..naaaaaaan..', '..rnnaaannr..', '..rrnnnnnrr..', '..rrpr.rprr..', '..rrpr.rprr..', '.rrpr...rprr.', '.rrpr...rprr.', '.r..r...r..r.'],
+  star: ['....aaaaa....', '...aabbbaa...', '..abbbbbbba..', '.aabbbrbbbaa.', '.abbrrrrrbba.', '.abbbrrrbbba.', '.abbbrrrbbba.', '.aabrbbbrbaa.', '..abbbbbbba..', '..raabbbaar..', '..rraaaaarr..', '..rrpr.rprr..', '..rrpr.rprr..', '.rrpr...rprr.', '.rrpr...rprr.', '.r..r...r..r.'],
+  pennant: ['n............', 'nggg.........', 'ngggggg......', 'nggwwgggg....', 'nggwgggggggg.', 'nggwwgggg....', 'ngggggg......', 'nggg.........', 'n............', 'n............', 'n............', 'n............'],
+  coin: ['...aaaaa...', '.aabbbbbaa.', '.abbbabbba.', 'abbbaaabbba', 'abbabababba', 'abbbaaabbba', 'abbbbababba', 'abbaaaabbba', '.abbbabbba.', '.aabbbbbaa.', '...aaaaa...'],
+  key: ['.bbbb..........', 'bbaabb.........', 'ba..abbbbbbbbbb', 'ba..abaaaaabaab', 'bbaabb....ba.ba', '.bbbb.....a..a.'],
   /* Badges for each place in the work list. */
   ellipsis: ['ggggggggggg', 'ggggggggggg', 'ggggggggggg', 'ggggggggggg', 'gwwgwwgwwgg', 'gwwgwwgwwgg', 'ggggggggggg', 'ggggggggggg', 'ggggggggggg', 'ggggggggggg', 'ggggggggggg'],
   aptos: ['...kkkkk...', '..kkkkkkk..', '.wwwwkwwww.', 'kkkkkwkkkkk', 'kkkkkkkkkkk', 'wwwkwwwwwww', 'kkkwkkkkkkk', 'kkkkkkkkkkk', '.wwwwwwkww.', '..kkkkkwk..', '...kkkkk...'],
@@ -51,4 +60,5 @@ export const MARKS = {
 
 export const MARK_KEY: Key = {
   g: 'pine', w: 'white', k: 'ink', r: 'rose', p: 'blush', d: 'dusk', b: 'butter', a: 'amber', l: 'leaf',
+  s: 'sage', m: 'mist', n: 'brown',
 };

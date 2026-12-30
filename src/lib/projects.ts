@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     blurb:
       'A crypto trading simulator with live prices, leverage, portfolios and tournaments. Student clubs use it to compete without risking real money.',
     tech: ['Next.js', 'TypeScript', 'MongoDB', 'Redis', 'PWA'],
-    note: '14+ university clubs as paying customers',
+    note: '14+ university clubs, paying customers',
     links: {
       live: 'https://www.stax.so',
     },
