@@ -5,6 +5,7 @@ import Mark from '@/components/Pixel/Mark';
 import Contacts from '@/components/Trail/Contacts';
 import Nav from '@/components/Trail/Nav';
 import { CARDS, CONTACTS } from '@/lib/postcards';
+import Life from './Life';
 import Projects from './Projects';
 import styles from './Site.module.css';
 import Work from './Work';
@@ -101,9 +102,14 @@ export default function Site() {
             <Projects />
           </section>
 
-          <section id="writing" className={`${styles.section} ${styles.last}`}>
+          <section id="writing" className={styles.section}>
             <h2>Writing</h2>
             <Writing />
+          </section>
+
+          <section id="life" className={`${styles.section} ${styles.last}`}>
+            <h2>Life</h2>
+            <Life />
           </section>
 
           <footer className={styles.footer}>

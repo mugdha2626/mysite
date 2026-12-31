@@ -5,7 +5,7 @@ import { STOPS, trail, type Stop } from '@/lib/trail';
 import Sheero from './Sheero';
 import styles from './Trail.module.css';
 
-const LABEL: Record<Stop, string> = { intro: 'Intro', work: 'Work', projects: 'Projects', writing: 'Writing' };
+const LABEL: Record<Stop, string> = { intro: 'Intro', work: 'Work', projects: 'Projects', writing: 'Writing', life: 'Life' };
 
 /** The section names along the top, with Sheero sitting on the one you are in. */
 export default function Nav() {
@@ -21,7 +21,7 @@ export default function Nav() {
         if (scrollY > 40 && el && el.getBoundingClientRect().top <= 160) now = id;
       }
       // The last section may be too short to get that far up.
-      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = 'writing';
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = 'life';
       trail.setScene(now);
     };
     const queue = () => void (raf ||= requestAnimationFrame(look));

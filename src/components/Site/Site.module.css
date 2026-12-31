@@ -382,6 +382,71 @@
 .go {
   color: var(--rose-deep);
 }
+/* Life: a collage with the same white space on every side of each photo */
+.collage {
+  --space: 12px;
+  container-type: inline-size;
+}
+.collage ul {
+  display: grid;
+  /* Short rows, so the photos can end at different heights. */
+  grid-template: repeat(156, 0.5cqw) / repeat(5, 1fr);
+  margin: calc(var(--space) / -2);
+  list-style: none;
+}
+.collage li {
+  grid-area: var(--wide);
+  padding: calc(var(--space) / 2);
+}
+.piece {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+  clip-path: var(--notch);
+}
+.piece:focus-visible {
+  outline-offset: -4px;
+}
+.shot {
+  object-fit: cover;
+  transition: scale 0.5s var(--ease-out);
+}
+.piece:hover .shot,
+.piece:focus .shot {
+  scale: 1.05;
+}
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 6px 9px 7px;
+  background: var(--ink-strong);
+  color: var(--tag);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  translate: 0 101%;
+  transition: translate 0.3s var(--ease-out);
+}
+.caption b {
+  display: block;
+  color: var(--paper-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.piece:hover .caption,
+.piece:focus .caption {
+  translate: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .caption {
+    transition: none;
+  }
+}
 .last {
   padding-bottom: 56px;
 }
@@ -441,6 +506,15 @@
   }
   .row {
     padding-bottom: 0;
+  }
+  .collage {
+    --space: 6px;
+  }
+  .collage ul {
+    grid-template: repeat(245, 1cqw) / repeat(3, 1fr);
+  }
+  .collage li {
+    grid-area: var(--phone);
   }
   .detail {
     padding: 8px 0 14px;

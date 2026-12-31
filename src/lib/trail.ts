@@ -1,5 +1,5 @@
 /** The sections of the page, in order. */
-export const STOPS = ['intro', 'work', 'projects', 'writing'] as const;
+export const STOPS = ['intro', 'work', 'projects', 'writing', 'life'] as const;
 export type Stop = (typeof STOPS)[number];
 
 /* Which section the reader is in. The menu shows it right away. */
