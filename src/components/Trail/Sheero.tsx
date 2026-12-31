@@ -10,13 +10,15 @@ const HEADROOM = 9;
 const W = DOG_W;
 const H = DOG_H + HEADROOM;
 const SPEED = 90; // CSS pixels a second
+/** He waits until the page has been still this long before he gets up, in ms. */
+const SETTLE = 700;
 
 const HEART = ['.#.#.', '#####', '#####', '.###.', '..#..'];
 const ZED = ['###', '..#', '.#.', '#..', '###'];
 
 /**
- * Sheero. He sits on the name of the section you are reading, walks to the next
- * one when you do, and comes over when you rest the mouse on something.
+ * Sheero. He sits on the name of the section you are reading. When you stop in
+ * another one, he walks over. The mouse and the keys don't bother him.
  */
 export default function Sheero() {
   const dog = useRef<HTMLButtonElement>(null);
@@ -32,13 +34,15 @@ export default function Sheero() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const img = ctx.createImageData(W, H);
     const out = new Uint32Array(img.data.buffer);
+    let spot = trail.scene();
+    let still = 0;
+    const scrolled = () => void (still = performance.now());
+    addEventListener('scroll', scrolled, { passive: true });
     const goal = () => {
-      const lure = trail.lure();
-      const name = walk.querySelector<HTMLElement>(`[data-stop=${trail.scene()}]`);
+      const name = walk.querySelector<HTMLElement>(`[data-stop=${spot}]`);
       const box = name?.getBoundingClientRect();
       const edge = walk.getBoundingClientRect().left;
       const half = el.offsetWidth / 2;
-      if (lure !== null) return Math.min(walk.clientWidth - half * 2, Math.max(0, lure - edge - half));
       // Over the middle of the name, but never out past the start of it.
       return box ? Math.max(box.left - edge, box.left - edge + box.width / 2 - half) : 0;
     };
@@ -71,6 +75,7 @@ export default function Sheero() {
       raf = requestAnimationFrame(step);
       const dt = Math.min(0.2, (t - before) / 1000);
       before = t;
+      if (t - still > SETTLE) spot = trail.scene();
       const to = goal();
       const gap = to - x;
       let pose: Pose;
@@ -94,12 +99,7 @@ export default function Sheero() {
       } else {
         x = to;
         const idle = t - rest;
-        if (trail.lure() !== null) {
-          // He got there. Wag.
-          pose = 'sit';
-          f = Math.floor(t / 130);
-          rest = t - 1200;
-        } else if (idle < 9000) {
+        if (idle < 9000) {
           pose = idle < 350 ? 'stand' : 'sit';
           f = Math.floor(t / 380);
         } else if (idle < 16000) pose = 'lie';
@@ -124,10 +124,9 @@ export default function Sheero() {
       }
     };
     raf = requestAnimationFrame(step);
-    const unwatch = trail.watch();
     return () => {
       cancelAnimationFrame(raf);
-      unwatch();
+      removeEventListener('scroll', scrolled);
     };
   }, []);
 

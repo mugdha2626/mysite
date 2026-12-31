@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { Art } from '@/art/postcards';
 import Card from '@/components/Pixel/Card';
-import { trail } from '@/lib/trail';
 import styles from './Peek.module.css';
 
 export type Postcard = { art?: Art; image?: string; title: string; line: string };
@@ -31,7 +30,6 @@ export default function Peek({
   const [at, setAt] = useState<{ left: number; top: number; tilt: number } | null>(null);
 
   const show = () => {
-    trail.call(ref.current);
     if (!POSTCARDS) return;
     const r = ref.current!.getClientRects()[0];
     const left = Math.min(Math.max(10, r.left + r.width / 2 - WIDTH / 2), innerWidth - WIDTH - 10);
@@ -40,7 +38,6 @@ export default function Peek({
   };
   const hide = () => {
     setAt(null);
-    trail.call(null);
   };
 
   useEffect(() => {

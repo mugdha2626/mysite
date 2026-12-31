@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Mark from '@/components/Pixel/Mark';
 import { ROLES, type Role } from '@/lib/experience';
-import { trail } from '@/lib/trail';
 import Fold from './Fold';
 import styles from './Site.module.css';
 
@@ -43,9 +42,7 @@ export default function Work() {
                     className={styles.row}
                     aria-expanded={on}
                     aria-controls={`role-${r.id}`}
-                    onClick={() => toggle(r)}
-                    onPointerEnter={e => e.pointerType === 'mouse' && trail.call(e.currentTarget)}
-                    onPointerLeave={() => trail.call(null)}>
+                    onClick={() => toggle(r)}>
                     <Mark name={r.id as 'ellipsis'} />
                     <span>
                       <strong>{r.company}</strong> {r.short}
