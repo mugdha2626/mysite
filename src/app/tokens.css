@@ -39,10 +39,7 @@
   /* One pixel of the drawing at the top, and how much of it shows. */
   --cell: 2px;
   --banner: calc(60 * var(--cell));
-  /* The photo's column, and the space beside it. */
-  --side: 200px;
-  --between: 48px;
-  --column: 940px;
+  --column: 860px;
   --gutter: 28px;
 
   /* Corners with one pixel bitten out. */
@@ -55,16 +52,8 @@
   color-scheme: light;
 }
 
-@media (max-width: 860px) {
-  :root {
-    --side: 148px;
-    --between: 34px;
-  }
-}
 @media (max-width: 599px) {
   :root {
-    --side: 0px;
-    --between: 0px;
     --gutter: 20px;
   }
 }

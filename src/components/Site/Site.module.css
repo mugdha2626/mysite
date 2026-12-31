@@ -1,44 +1,37 @@
 .page {
   max-width: var(--column);
   margin: 0 auto;
-  padding: 36px var(--gutter) 0;
-}
-.body {
-  display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr);
-  gap: 0 var(--between);
-  margin-top: 28px;
+  /* Room for Sheero and the menu, which stay at the top. */
+  padding: 104px var(--gutter) 0;
 }
 
-/* The side column stays while the rest scrolls. */
-.side {
-  position: sticky;
-  top: 36px;
-  display: flex;
-  flex-direction: column;
-  align-self: start;
-  gap: 16px;
+/* Photo and name, with the intro running around and under them */
+.me {
+  float: left;
+  width: 150px;
+  margin: 6px 28px 0 0;
 }
 .photo {
   display: block;
-  width: 100%;
+  width: 140px;
   height: auto;
   clip-path: var(--notch);
 }
-.side h1 {
+.who h1 {
+  margin-top: 9px;
   color: var(--ink-strong);
-  font-size: 1.5rem;
+  font-size: 1.4375rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 .nine {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 10px 0 0 -4px;
+  gap: 8px;
+  margin: 6px 0 2px -4px;
   color: var(--green);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -49,7 +42,7 @@
 
 .section {
   padding-bottom: 76px;
-  scroll-margin-top: 36px;
+  scroll-margin-top: 108px;
 }
 .section h2 {
   margin-bottom: 16px;
@@ -57,18 +50,25 @@
   font: 500 1.625rem/1.2 var(--font-pixel);
 }
 .intro {
-  margin-top: -5px;
+  margin-top: 54px;
+  /* Back up to the drawing. */
+  scroll-margin-top: 500px;
+}
+.intro::after {
+  content: '';
+  display: block;
+  clear: both;
 }
 .intro p + p {
   margin-top: 14px;
 }
-.intro a {
+.intro p a {
   color: var(--ink-strong);
   font-weight: 500;
   text-decoration: underline dotted var(--rose) 1.5px;
   text-underline-offset: 4px;
 }
-.intro a:hover {
+.intro p a:hover {
   background: var(--card-rose);
   text-decoration-style: solid;
 }
@@ -231,15 +231,22 @@
   gap: 8px;
 }
 
-/* Projects, one to a line */
+/* Projects, three across */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 22px;
+  align-items: start;
+}
 .project {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 10px;
-  gap: 22px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 10px;
+  gap: 10px 8px;
   width: 100%;
-  padding: 10px 0;
   text-align: left;
+}
+.project .sign {
+  margin-top: 8px;
 }
 .project:hover .name {
   text-decoration: underline dotted var(--rose) 1.5px;
@@ -249,6 +256,7 @@
   color: var(--rose-deep);
 }
 .thumb {
+  grid-column: 1 / -1;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -285,7 +293,7 @@
 .prize b {
   display: block;
   color: var(--rose-deep);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 .track {
@@ -304,7 +312,7 @@
   background: #dfe8dc;
 }
 .about {
-  padding: 6px 0 28px;
+  padding: 14px 0 8px;
   font-size: 0.9375rem;
 }
 .about > * + * {
@@ -328,7 +336,7 @@
   font-weight: 600;
 }
 .more {
-  margin-top: 14px;
+  margin-top: 30px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -344,7 +352,7 @@
   color: var(--rose-deep);
 }
 .others {
-  padding-top: 10px;
+  padding-top: 26px;
 }
 /* Writing */
 .posts {
@@ -378,7 +386,7 @@
   padding-bottom: 56px;
 }
 .footer {
-  padding-bottom: 130px;
+  padding-bottom: 64px;
   color: var(--ink-soft);
   font-size: 0.6875rem;
 }
@@ -388,41 +396,28 @@
   vertical-align: -1px;
 }
 
-@media (max-width: 860px) {
-  .side h1 {
-    font-size: 1.3125rem;
-  }
-  .nine {
-    gap: 8px;
-    font-size: 0.875rem;
-  }
-  .project {
-    grid-template-columns: 168px minmax(0, 1fr) 10px;
-    gap: 16px;
-  }
-}
 @media (max-width: 599px) {
   .page {
-    padding-top: 20px;
+    padding-top: 98px;
   }
-  .body {
-    display: block;
-    margin-top: 20px;
-  }
-  .side {
-    position: static;
+  /* Too narrow to wrap around: photo and name side by side, then the text. */
+  .me {
+    float: none;
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 4px 16px;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
     align-items: center;
-    margin-bottom: 16px;
+    width: auto;
+    margin: 0 0 20px;
   }
   .photo {
-    grid-row: span 2;
+    width: 100%;
   }
-  .nine {
-    margin-top: 8px;
-    font-size: 1rem;
+  .who h1 {
+    margin-top: 0;
+  }
+  .intro {
+    margin-top: 32px;
   }
   .trail > li {
     grid-template: auto auto auto / 28px minmax(0, 1fr);
@@ -453,8 +448,25 @@
   .sub {
     margin-left: 28px;
   }
+  .projects {
+    display: block;
+  }
   .project {
     grid-template-columns: 136px minmax(0, 1fr) 10px;
     gap: 14px;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .thumb {
+    grid-column: auto;
+  }
+  .project .sign {
+    margin-top: 0;
+  }
+  .about {
+    padding-bottom: 28px;
+  }
+  .others {
+    padding-top: 10px;
   }
 }
