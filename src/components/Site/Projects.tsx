@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { useState } from 'react';
 import Mark from '@/components/Pixel/Mark';
 import { MAIN, PROJECTS, type Project } from '@/lib/projects';
-import { trail } from '@/lib/trail';
 import Fold from './Fold';
 import styles from './Site.module.css';
 
@@ -55,11 +54,9 @@ function Entry({ project: p }: { project: Project }) {
         className={styles.project}
         aria-expanded={open}
         aria-controls={`project-${p.id}`}
-        onClick={() => setOpen(!open)}
-        onPointerEnter={e => e.pointerType === 'mouse' && trail.call(e.currentTarget)}
-        onPointerLeave={() => trail.call(null)}>
+        onClick={() => setOpen(!open)}>
         <span className={`${styles.thumb} ${styles[p.mat]}`}>
-          <Image src={p.images[0]} alt="" fill sizes="230px" />
+          <Image src={p.images[0]} alt="" fill sizes="(max-width: 599px) 136px, 270px" />
         </span>
         <span className={styles.what}>
           <strong className={styles.name}>{p.title}</strong>
@@ -115,9 +112,11 @@ export default function Projects() {
   const [more, setMore] = useState(false);
   return (
     <>
-      {main.map(p => (
-        <Entry key={p.id} project={p} />
-      ))}
+      <div className={styles.projects}>
+        {main.map(p => (
+          <Entry key={p.id} project={p} />
+        ))}
+      </div>
       <button
         type="button"
         className={styles.more}
@@ -127,7 +126,7 @@ export default function Projects() {
         Other projects <Mark name={more ? 'minus' : 'plus'} />
       </button>
       <Fold open={more} id="other-projects" label="Other projects">
-        <div className={styles.others}>
+        <div className={`${styles.projects} ${styles.others}`}>
           {others.map(p => (
             <Entry key={p.id} project={p} />
           ))}

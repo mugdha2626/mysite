@@ -22,7 +22,7 @@ export type Project = {
 };
 
 /** Shown in full, in this order. The rest go under Other projects. */
-export const MAIN = ['cacheapp', 'stax', 'copayme', 'tmap'];
+export const MAIN = ['cacheapp', 'stax', 'copayme', 'tmap', 'nyx', 'agentica'];
 
 export const PROJECTS: Project[] = [
   {
